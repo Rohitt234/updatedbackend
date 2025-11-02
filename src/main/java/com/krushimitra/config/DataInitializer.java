@@ -156,6 +156,137 @@ public class DataInitializer implements CommandLineRunner {
         mustard.setYieldPerHectare("1.5-2 tons");
         mustard.setMarketPrice("₹4500-5500 per quintal");
         cropRepository.save(mustard);
+
+
+// --- 2. QUINOA ---
+        Crop quinoa = new Crop();
+        quinoa.setName("Quinoa");
+        quinoa.setDescription("A highly nutritious, gluten-free pseudo-cereal gaining popularity in India for its high protein content.");
+        quinoa.setSeason("Rabi/Summer");
+        quinoa.setSoilType("Well-drained sandy loam");
+        quinoa.setClimate("Cool and dry (frost tolerant)");
+        quinoa.setWaterRequirement("Moderate to Low");
+        quinoa.setGrowthDuration("90-120 days");
+        quinoa.setYieldPerHectare("1.5-3 tons");
+        quinoa.setMarketPrice("₹7000-10000 per quintal");
+        cropRepository.save(quinoa);
+
+// --- 3. BUCKWHEAT ---
+        Crop buckwheat = new Crop();
+        buckwheat.setName("Buckwheat");
+        buckwheat.setDescription("A highly valued crop, especially during fasts, rich in minerals and antioxidants. It's not a true wheat.");
+        buckwheat.setSeason("Kharif (Monsoon)");
+        buckwheat.setSoilType("Acidic, low-fertility soils");
+        buckwheat.setClimate("Cool and Moist");
+        buckwheat.setWaterRequirement("Low");
+        buckwheat.setGrowthDuration("70-90 days");
+        buckwheat.setYieldPerHectare("1-1.5 tons");
+        buckwheat.setMarketPrice("₹6000-8500 per quintal");
+        cropRepository.save(buckwheat);
+
+// --- 4. FOXTAIL MILLET ---
+        Crop foxtailMillet = new Crop();
+        foxtailMillet.setName("Foxtail Millet");
+        foxtailMillet.setDescription("An ancient millet known for its high fiber and drought resistance, suitable for dry regions.");
+        foxtailMillet.setSeason("Kharif");
+        foxtailMillet.setSoilType("Light, sandy to loamy soils");
+        foxtailMillet.setClimate("Arid/Semi-arid, Warm");
+        foxtailMillet.setWaterRequirement("Very Low");
+        foxtailMillet.setGrowthDuration("80-100 days");
+        foxtailMillet.setYieldPerHectare("1.5-2 tons");
+        foxtailMillet.setMarketPrice("₹3000-4000 per quintal");
+        cropRepository.save(foxtailMillet);
+
+// --- 5. BLACK RICE ---
+        Crop blackRice = new Crop();
+        blackRice.setName("Black Rice");
+        blackRice.setDescription("A premium variety of rice, rich in anthocyanins (antioxidants), primarily grown in Manipur.");
+        blackRice.setSeason("Kharif");
+        blackRice.setSoilType("Clay loam to silty soils");
+        blackRice.setClimate("Tropical to Subtropical, High Humidity");
+        blackRice.setWaterRequirement("High");
+        blackRice.setGrowthDuration("140-160 days");
+        blackRice.setYieldPerHectare("3-4 tons");
+        blackRice.setMarketPrice("₹10000-15000 per quintal");
+        cropRepository.save(blackRice);
+
+// --- 6. SAFED MUSLI ---
+        Crop safedMusli = new Crop();
+        safedMusli.setName("Safed Musli");
+        safedMusli.setDescription("An important medicinal herb cultivated for its tuberous roots, valued in Ayurveda.");
+        safedMusli.setSeason("Kharif");
+        safedMusli.setSoilType("Well-drained red to black soils");
+        safedMusli.setClimate("Tropical and Subtropical");
+        safedMusli.setWaterRequirement("Moderate");
+        safedMusli.setGrowthDuration("90 days");
+        safedMusli.setYieldPerHectare("1-1.5 tons (fresh roots)");
+        safedMusli.setMarketPrice("₹300-500 per kg (dried roots)");
+        cropRepository.save(safedMusli);
+
+// --- 7. FLAXSEED ---
+        Crop flaxseed = new Crop();
+        flaxseed.setName("Flaxseed");
+        flaxseed.setDescription("An oilseed and fiber crop, highly valued for its Omega-3 fatty acids and dietary fiber.");
+        flaxseed.setSeason("Rabi");
+        flaxseed.setSoilType("Clay loam");
+        flaxseed.setClimate("Cool weather, temperate");
+        flaxseed.setWaterRequirement("Moderate");
+        flaxseed.setGrowthDuration("120-150 days");
+        flaxseed.setYieldPerHectare("1-1.5 tons");
+        flaxseed.setMarketPrice("₹5500-7500 per quintal");
+        cropRepository.save(flaxseed);
+
+// --- 8. SORGHUM ---
+        Crop sorghum = new Crop();
+        sorghum.setName("Sorghum");
+        sorghum.setDescription("A robust drought-tolerant coarse grain, primarily used for human consumption and fodder.");
+        sorghum.setSeason("Kharif");
+        sorghum.setSoilType("Heavy clay to light sandy soils");
+        sorghum.setClimate("Arid and Semi-arid, Warm");
+        sorghum.setWaterRequirement("Low");
+        sorghum.setGrowthDuration("90-120 days");
+        sorghum.setYieldPerHectare("2.5-4 tons");
+        sorghum.setMarketPrice("₹2800-3500 per quintal");
+        cropRepository.save(sorghum);
+
+// --- 9. ARECA NUT ---
+        Crop arecaNut = new Crop();
+        arecaNut.setName("Areca Nut");
+        arecaNut.setDescription("A high-value plantation crop, cultivated mostly in coastal states for its kernel (betel nut).");
+        arecaNut.setSeason("Perennial");
+        arecaNut.setSoilType("Deep, well-drained clay loam");
+        arecaNut.setClimate("Hot and Humid Tropical");
+        arecaNut.setWaterRequirement("High");
+        arecaNut.setGrowthDuration("Year-round (perennial)");
+        arecaNut.setYieldPerHectare("1.5-2 tons (dried nuts)");
+        arecaNut.setMarketPrice("₹250-450 per kg");
+        cropRepository.save(arecaNut);
+
+// --- 10. SESAME ---
+        Crop sesame = new Crop();
+        sesame.setName("Sesame");
+        sesame.setDescription("An important oilseed crop, known for its high oil content and tolerance to drought conditions.");
+        sesame.setSeason("Kharif");
+        sesame.setSoilType("Well-drained light to medium soils");
+        sesame.setClimate("Tropical and Subtropical, Warm");
+        sesame.setWaterRequirement("Low");
+        sesame.setGrowthDuration("80-100 days");
+        sesame.setYieldPerHectare("0.5-0.8 tons");
+        sesame.setMarketPrice("₹8000-11000 per quintal");
+        cropRepository.save(sesame);
+
+// --- 11. LENTIL ---
+        Crop lentil = new Crop();
+        lentil.setName("Lentil");
+        lentil.setDescription("A crucial Rabi season pulse crop, essential for protein enrichment and nitrogen fixation in soil.");
+        lentil.setSeason("Rabi");
+        lentil.setSoilType("Well-drained loam to clay-loam");
+        lentil.setClimate("Cool, dry weather");
+        lentil.setWaterRequirement("Low");
+        lentil.setGrowthDuration("100-140 days");
+        lentil.setYieldPerHectare("1-2 tons");
+        lentil.setMarketPrice("₹6000-7500 per quintal");
+        cropRepository.save(lentil);
         
         // Zaid Crops
         Crop watermelon = new Crop();

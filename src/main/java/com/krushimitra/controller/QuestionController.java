@@ -42,7 +42,8 @@ public class QuestionController {
     @GetMapping
     @PreAuthorize("hasRole('FARMER') or hasRole('EXPERT') or hasRole('ADMIN')")
     public ResponseEntity<List<Question>> getAllQuestions(Authentication authentication) {
-        User user = userService.getByUsername(authentication.getName()).orElse(null);
+        // FIX: Changed getByUsername to findByUsername
+        User user = userService.findByUsername(authentication.getName()).orElse(null);
         if (user == null) {
             return ResponseEntity.badRequest().build();
         }
@@ -71,7 +72,8 @@ public class QuestionController {
     @PreAuthorize("hasRole('FARMER')")
     public ResponseEntity<?> createQuestion(@RequestBody CreateQuestionRequest request, Authentication authentication) {
         try {
-            User farmer = userService.getByUsername(authentication.getName()).orElse(null);
+            // FIX: Changed getByUsername to findByUsername
+            User farmer = userService.findByUsername(authentication.getName()).orElse(null);
             if (farmer == null) {
                 return ResponseEntity.badRequest().body(Map.of("error", "User not found"));
             }
@@ -103,8 +105,9 @@ public class QuestionController {
             }
 
             Question question = questionOpt.get();
-            User currentUser = userService.getByUsername(authentication.getName()).orElse(null);
-            
+            // FIX: Changed getByUsername to findByUsername
+            User currentUser = userService.findByUsername(authentication.getName()).orElse(null);
+
             // Only the question owner or admin can update
             if (!question.getFarmer().getId().equals(currentUser.getId()) && !currentUser.getRole().name().equals("ADMIN")) {
                 return ResponseEntity.badRequest().body(Map.of("error", "Not authorized to update this question"));
@@ -133,8 +136,9 @@ public class QuestionController {
             }
 
             Question question = questionOpt.get();
-            User currentUser = userService.getByUsername(authentication.getName()).orElse(null);
-            
+            // FIX: Changed getByUsername to findByUsername
+            User currentUser = userService.findByUsername(authentication.getName()).orElse(null);
+
             // Only the question owner or admin can delete
             if (!question.getFarmer().getId().equals(currentUser.getId()) && !currentUser.getRole().name().equals("ADMIN")) {
                 return ResponseEntity.badRequest().body(Map.of("error", "Not authorized to delete this question"));

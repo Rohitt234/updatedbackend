@@ -50,6 +50,7 @@ public class AnswerController {
 
     @GetMapping("/expert/{expertId}")
     public ResponseEntity<List<Answer>> getAnswersByExpert(@PathVariable Long expertId) {
+        // Assuming userService.getUserById(Long id) is correctly implemented
         Optional<User> expertOpt = userService.getUserById(expertId);
         if (expertOpt.isEmpty()) {
             return ResponseEntity.notFound().build();
@@ -61,7 +62,8 @@ public class AnswerController {
     @PreAuthorize("hasRole('EXPERT')")
     public ResponseEntity<?> createAnswer(@RequestBody CreateAnswerRequest request, Authentication authentication) {
         try {
-            User expert = userService.getByUsername(authentication.getName()).orElse(null);
+            // FIX: Changed getByUsername to findByUsername
+            User expert = userService.findByUsername(authentication.getName()).orElse(null);
             if (expert == null) {
                 return ResponseEntity.badRequest().body(Map.of("error", "User not found"));
             }
@@ -102,8 +104,9 @@ public class AnswerController {
             }
 
             Answer answer = answerOpt.get();
-            User currentUser = userService.getByUsername(authentication.getName()).orElse(null);
-            
+            // FIX: Changed getByUsername to findByUsername
+            User currentUser = userService.findByUsername(authentication.getName()).orElse(null);
+
             // Only the answer owner or admin can update
             if (!answer.getExpert().getId().equals(currentUser.getId()) && !currentUser.getRole().name().equals("ADMIN")) {
                 return ResponseEntity.badRequest().body(Map.of("error", "Not authorized to update this answer"));
@@ -129,8 +132,9 @@ public class AnswerController {
             }
 
             Answer answer = answerOpt.get();
-            User currentUser = userService.getByUsername(authentication.getName()).orElse(null);
-            
+            // FIX: Changed getByUsername to findByUsername
+            User currentUser = userService.findByUsername(authentication.getName()).orElse(null);
+
             // Only the question owner or admin can accept answers
             if (!answer.getQuestion().getFarmer().getId().equals(currentUser.getId()) && !currentUser.getRole().name().equals("ADMIN")) {
                 return ResponseEntity.badRequest().body(Map.of("error", "Not authorized to accept this answer"));
@@ -165,8 +169,9 @@ public class AnswerController {
             }
 
             Answer answer = answerOpt.get();
-            User currentUser = userService.getByUsername(authentication.getName()).orElse(null);
-            
+            // FIX: Changed getByUsername to findByUsername
+            User currentUser = userService.findByUsername(authentication.getName()).orElse(null);
+
             // Only the answer owner or admin can delete
             if (!answer.getExpert().getId().equals(currentUser.getId()) && !currentUser.getRole().name().equals("ADMIN")) {
                 return ResponseEntity.badRequest().body(Map.of("error", "Not authorized to delete this answer"));
